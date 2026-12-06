@@ -4,37 +4,174 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Valyrix Labs</title>
-<meta name="description" content="Valyrix Labs Private Limited is a software company based in Bangalore, India. We build consumer apps and offer software consulting.">
+<meta name="description" content="Valyrix Labs Private Limited is a software studio in Bangalore, India. We build consumer mobile apps and partner with companies on software consulting and product engineering.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#fafaf8;--fg:#17181c;--muted:#5f6370;--accent:#2f5bea;--line:#e6e6e2}
-  @media (prefers-color-scheme:dark){:root{--bg:#101114;--fg:#f2f2f0;--muted:#a2a6b2;--accent:#7a9bff;--line:#26282e}}
+  :root{
+    --bg:#f7f6f2;--bg2:#ffffff;--fg:#17181c;--muted:#5d6170;--line:#e4e2db;
+    --accent:#2a4fd6;--accent-soft:#e7ecfb;--shadow:0 1px 2px rgba(20,22,30,.04),0 12px 32px -16px rgba(20,22,30,.18);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0f1013;--bg2:#171920;--fg:#f1f1ee;--muted:#9ea3b2;--line:#262932;
+      --accent:#8aa6ff;--accent-soft:#1c2440;--shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -16px rgba(0,0,0,.6);
+    }
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
-  main{max-width:640px;margin:0 auto;padding:96px 20px 56px}
-  h1{font-size:40px;line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
-  .tag{color:var(--muted);margin:0 0 40px;font-size:19px}
-  p{margin:0 0 14px}
-  a,button{color:var(--accent);text-decoration:none}
-  button{background:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
-  button:hover{border-color:var(--accent)}
-  footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.015em;margin:0}
+
+  /* header */
+  header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--fg);font-weight:600;letter-spacing:-.01em}
+  .brand:hover{text-decoration:none}
+  .mark{width:28px;height:28px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#fff;font-family:Fraunces,serif;font-size:17px;font-weight:600;line-height:1}
+  nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:14.5px}
+  nav ul a{color:var(--muted)}
+  nav ul a:hover{color:var(--fg);text-decoration:none}
+  @media (max-width:560px){nav ul{display:none}}
+
+  /* hero */
+  .hero{padding:112px 0 96px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:70%;background:radial-gradient(60% 60% at 50% 100%,var(--accent-soft),transparent 70%);pointer-events:none}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .hero h1{font-size:clamp(40px,7vw,76px);line-height:1.02;max-width:14ch}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .lede{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:52ch;margin:26px 0 36px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font:inherit;font-weight:500;font-size:15px;cursor:pointer;border:1px solid transparent;transition:transform .15s,box-shadow .15s}
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .btn-primary{background:var(--fg);color:var(--bg);box-shadow:var(--shadow)}
+  .btn-ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--muted)}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* sections */
+  section{padding:88px 0;border-top:1px solid var(--line)}
+  .sec-head{display:grid;grid-template-columns:1fr 2fr;gap:24px;margin-bottom:44px}
+  .sec-head h2{font-size:clamp(30px,4vw,42px);line-height:1.1}
+  .sec-head p{margin:0;color:var(--muted);align-self:end;max-width:56ch}
+  @media (max-width:760px){.sec-head{grid-template-columns:1fr;gap:12px}}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:860px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:28px 26px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .card .ico{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+  .card .ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:22px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+
+  .principles{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+  @media (max-width:760px){.principles{grid-template-columns:1fr}}
+  .principles li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:26px 0;border-top:1px solid var(--line)}
+  .principles li::before{content:counter(p,decimal-leading-zero);font-family:Fraunces,serif;font-size:22px;color:var(--accent);line-height:1.2}
+  .principles h3{font-size:19px;margin-bottom:6px}
+  .principles p{margin:0;color:var(--muted);font-size:15px}
+
+  .contact{text-align:center;background:var(--bg2)}
+  .contact h2{font-size:clamp(32px,5vw,52px);line-height:1.08;max-width:22ch;margin:0 auto 18px}
+  .contact p{color:var(--muted);max-width:50ch;margin:0 auto 32px}
+  #c{font-size:16px;padding:14px 26px}
+  .reveal{font-family:Fraunces,serif;font-size:clamp(20px,3.4vw,30px);display:inline-block;padding:6px 0;border-bottom:2px solid var(--accent)}
+  .reveal:hover{text-decoration:none;opacity:.8}
+
+  footer{padding:36px 0;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+  footer span:last-child{opacity:.8}
 </style>
 </head>
 <body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true">V</span>Valyrix Labs</a>
+    <ul>
+      <li><a href="#work">What we do</a></li>
+      <li><a href="#how">How we work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
 <main>
-  <h1>Valyrix Labs</h1>
-  <p class="tag">We build consumer apps and offer software consulting.</p>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Software studio &middot; Bangalore, India</div>
+      <h1>Software built with <em>care</em>, shipped with intent.</h1>
+      <p class="lede">Valyrix Labs is a small studio that designs and builds consumer mobile apps, and partners with companies that need senior hands on their software and product work.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#contact">Work with us</a>
+        <a class="btn btn-ghost" href="#work">See what we do</a>
+      </div>
+    </div>
+  </div>
 
-  <p>Valyrix Labs Private Limited is a software company based in Bangalore, India. We design and build mobile apps, and we work with other companies as consultants on software engineering and product development.</p>
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What we do</h2>
+        <p>Three things, done properly. Whether it is our own product or yours, the same team, standards and tooling apply.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div>
+          <h3>Consumer apps</h3>
+          <p>We design, build and run our own mobile apps for iOS and Android. Fast, focused products that people open every day and keep coming back to.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.1 5.5.5-4.2 3.7 1.3 5.4L12 14.9 7.2 17.7l1.3-5.4L4.3 8.6l5.5-.5z"/></svg></div>
+          <h3>Software consulting</h3>
+          <p>Architecture reviews, technical due diligence and hands-on guidance for teams making decisions they will live with for years.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7l4-4 4 4-4 4zM12 15l4-4 4 4-4 4z"/><path d="M8 11v6a2 2 0 0 0 2 2h2"/></svg></div>
+          <h3>Product engineering</h3>
+          <p>Embedded teams that take a product from idea to production: mobile, backend, data pipelines and the infrastructure that keeps it all running.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <p style="margin-top:40px"><button id="c" type="button">Contact us</button></p>
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How we work</h2>
+        <p>A few principles that shape every engagement, from a two-week review to a year-long build.</p>
+      </div>
+      <ol class="principles">
+        <li><div><h3>Small, senior teams</h3><p>You talk to the people writing the code. No layers, no hand-offs, no surprises in the invoice.</p></div></li>
+        <li><div><h3>Ship early, then iterate</h3><p>A working build in users' hands beats a perfect plan. We get to production fast and improve from real signal.</p></div></li>
+        <li><div><h3>Boring, dependable technology</h3><p>We pick tools your team can maintain long after we are gone, and write the documentation to prove it.</p></div></li>
+        <li><div><h3>Honest about trade-offs</h3><p>Every estimate comes with its assumptions. If we think something is a bad idea, you will hear it first.</p></div></li>
+      </ol>
+    </div>
+  </section>
 
-  <footer>&copy; 2026 Valyrix Labs Private Limited</footer>
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Have a product in mind, or a team that needs a hand?</h2>
+      <p>Tell us what you are building. We reply to every message, usually within a working day.</p>
+      <button id="c" class="btn btn-primary" type="button">Contact us</button>
+    </div>
+  </section>
 </main>
+
+<footer class="wrap">
+  <span>&copy; 2026 Valyrix Labs Private Limited</span>
+  <span>Bangalore, India</span>
+</footer>
+
 <script>
   document.getElementById('c').addEventListener('click',function(){
     var u=['umong','valyrixlabs','com'],a=u[0]+'@'+u[1]+'.'+u[2];
-    var l=document.createElement('a');l.href='mailto:'+a;l.textContent=a;this.replaceWith(l);
+    var l=document.createElement('a');l.href='mailto:'+a;l.textContent=a;l.className='reveal';this.replaceWith(l);
   });
 </script>
 </body>
