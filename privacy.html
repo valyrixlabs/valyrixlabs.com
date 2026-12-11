@@ -60,9 +60,9 @@
       <tr><th>Data</th><th>Why</th></tr>
       <tr><td><strong>Anonymous install identifier</strong><br>A random ID created by the app the first time it opens. It is not linked to your name, email, phone number or any other account.</td><td>So your saved items and reading position survive app restarts and can be synced to our servers.</td></tr>
       <tr><td><strong>Cards you have seen and saved</strong><br>Which items in the feed have been shown on your device, and which you chose to save.</td><td>To show you new items first and keep your saved list.</td></tr>
-      <tr><td><strong>Reading activity</strong><br>Which cards you open and roughly how long you spend on them. (Collected once this feature ships; it will be listed in the app's store data disclosures.)</td><td>To rank the feed better and understand which content is useful.</td></tr>
-      <tr><td><strong>Region and time zone</strong><br>The country/region and time zone set in your device settings. We do not use GPS, do not ask for location permission and do not collect precise location.</td><td>To understand where the app is used and to send notifications at a sensible local time.</td></tr>
-      <tr><td><strong>Push notification token</strong><br>Created only if you allow notifications. It lets us address notifications to your device and contains no personal information.</td><td>To notify you about new launches. It is deleted when you turn notifications off.</td></tr>
+      <tr><td><strong>Reading activity</strong><br>Which cards you open and roughly how long you spend on them, grouped by app session, together with the app version and platform (Android or iPhone).</td><td>To rank the feed better and understand which content is useful.</td></tr>
+      <tr><td><strong>Region and time zone</strong><br>The country/region and time zone set in your device settings. We do not use GPS, do not ask for location permission and do not collect precise location.</td><td>To understand where the app is used.</td></tr>
+      <tr><td><strong>Push notification token</strong><br>Created only if you allow notifications. It lets us address notifications to your device and contains no personal information.</td><td>To notify you about new launches. It is no longer used when you turn notifications off, and is deleted with your other records.</td></tr>
     </table>
 
     <div class="note"><strong>We do not collect</strong> your name, email address, phone number, contacts, photos, precise location (GPS), advertising identifiers, or payment details. The app shows no advertising and contains no third-party advertising or analytics SDKs.</div>
@@ -83,7 +83,7 @@
     <p>The app shows summaries of, and links to, content from public sources such as Product Hunt and Hacker News. Images and icons are loaded directly from the original source, so that site receives your IP address when an image loads, as with any web page. When you tap a link, you leave the app and that site's privacy policy applies.</p>
 
     <h2>5. Retention and deletion</h2>
-    <p>Your data is kept while the app is in use. The key that links your device to these records is stored only on your device, so <strong>deleting the app removes that link</strong>; the remaining records cannot be tied back to you. Records with no activity for 12 months are deleted.</p>
+    <p>Your data is kept while the app is in use. The key that links your device to these records is stored only on your device, so <strong>deleting the app removes that link</strong>; the remaining records cannot be tied back to you. Reading activity is deleted after 90 days. Seen and saved records with no activity for 12 months are deleted.</p>
     <p>To have the records for your install deleted sooner, open the app's <strong>Settings</strong>, copy your install identifier, and email it to us before you uninstall. We delete the records and confirm within 30 days.</p>
 
     <h2>6. Your rights</h2>
